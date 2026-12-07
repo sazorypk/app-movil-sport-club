@@ -16,6 +16,7 @@ from ui.components import (
     CampoFecha,
     DialogoConfirmacion,
     EstadoChip,
+    Tarjeta,
     TituloSeccion,
     formato_fecha,
     formato_moneda,
@@ -69,7 +70,7 @@ class HistorialScreen(PantallaBase):
             rows=[],
             sort_column_index=0,
             sort_ascending=False,
-            heading_row_color=ft.Colors.with_opacity(0.08, ft.Colors.PRIMARY),
+            heading_row_color=ft.Colors.with_opacity(0.04, ft.Colors.ON_SURFACE),
             column_spacing=18,
         )
         self.paginacion = BarraPaginacion(self._cargar_pagina)
@@ -100,7 +101,7 @@ class HistorialScreen(PantallaBase):
                 ], spacing=8, run_spacing=8),
                 self.error_fechas,
                 self.progreso,
-                ft.Row([self.tabla], scroll=ft.ScrollMode.AUTO),
+                Tarjeta(ft.Row([self.tabla], scroll=ft.ScrollMode.AUTO), padding=ft.Padding.symmetric(vertical=6)),
                 self.paginacion,
             ],
             scroll=ft.ScrollMode.AUTO, spacing=12, expand=True,

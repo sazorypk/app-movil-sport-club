@@ -115,9 +115,12 @@ class SportClubApp:
         # Las opciones del menú dependen del rol del usuario.
         self.menu = [item for item in MENU if not item[4] or usuario.es_master]
         self.page.drawer = self._crear_drawer()
+        # Barra negra con el logo blanco, igual a la barra de la web.
         self.page.appbar = ft.AppBar(
-            title=ft.Text(config.APP_NAME),
+            title=self._titulo_barra(config.APP_NAME),
             leading=ft.IconButton(ft.Icons.MENU, tooltip="Menú", on_click=self._abrir_menu),
+            bgcolor=theme.NEGRO,
+            color=ft.Colors.WHITE,
             actions=[
                 ft.IconButton(self._icono_tema(), tooltip="Cambiar tema claro/oscuro", on_click=self._cambiar_tema),
                 ft.IconButton(ft.Icons.LOGOUT, tooltip="Cerrar sesión", on_click=self._confirmar_logout),
@@ -158,18 +161,33 @@ class SportClubApp:
             controls=[
                 ft.Container(
                     content=ft.Column([
-                        ft.Icon(ft.Icons.ACCOUNT_CIRCLE, size=48, color=ft.Colors.PRIMARY),
-                        ft.Text(self.usuario.name, weight=ft.FontWeight.BOLD),
-                        ft.Text(f"{self.usuario.email} · {self.usuario.rol_legible}", size=12),
-                    ], spacing=4),
-                    padding=ft.Padding.only(left=24, top=24, right=24, bottom=12),
+                        ft.Image(src=theme.LOGO_BLANCO, height=56, fit=ft.BoxFit.CONTAIN,
+                                 semantics_label="Logo de Sport Club"),
+                        ft.Container(height=6),
+                        ft.Text(self.usuario.name, weight=ft.FontWeight.BOLD, color=ft.Colors.WHITE),
+                        ft.Text(f"{self.usuario.email} · {self.usuario.rol_legible}", size=12,
+                                color=ft.Colors.with_opacity(0.7, ft.Colors.WHITE)),
+                    ], spacing=2),
+                    bgcolor=theme.NEGRO,
+                    padding=ft.Padding.only(left=24, top=24, right=24, bottom=16),
+                    margin=ft.Margin.only(bottom=8),
                 ),
-                ft.Divider(),
                 *[ft.NavigationDrawerDestination(label=texto, icon=icono) for _, texto, icono, _, _ in self.menu],
                 ft.Divider(),
                 ft.NavigationDrawerDestination(label="Cerrar sesión", icon=ft.Icons.LOGOUT),
             ],
             on_change=self._menu_cambiado,
+        )
+
+    @staticmethod
+    def _titulo_barra(texto: str) -> ft.Control:
+        return ft.Row(
+            [
+                ft.Image(src=theme.LOGO_BLANCO, height=34, fit=ft.BoxFit.CONTAIN, semantics_label="Sport Club"),
+                ft.Text(texto, color=ft.Colors.WHITE, weight=ft.FontWeight.W_600, size=18),
+            ],
+            spacing=10,
+            tight=True,
         )
 
     async def _abrir_menu(self, e):
@@ -192,7 +210,7 @@ class SportClubApp:
         if self.page.drawer:
             self.page.drawer.selected_index = [item[0] for item in self.menu].index(clave)
         if self.page.appbar:
-            self.page.appbar.title = ft.Text(texto)
+            self.page.appbar.title = self._titulo_barra(texto)
         pantalla: PantallaBase = clase(self, *args)
         self._mostrar(pantalla)
         await pantalla.cargar()

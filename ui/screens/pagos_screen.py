@@ -11,6 +11,7 @@ from ui.components import (
     CampoFecha,
     DialogoConfirmacion,
     EstadoChip,
+    Tarjeta,
     TituloSeccion,
     formato_fecha,
     formato_moneda,
@@ -42,7 +43,7 @@ class PagosScreen(PantallaBase):
             ft.DataColumn(ft.Text("Membresía")), ft.DataColumn(ft.Text("Valor"), numeric=True),
             ft.DataColumn(ft.Text("Método")), ft.DataColumn(ft.Text("Estado")),
             ft.DataColumn(ft.Text("Fecha")), ft.DataColumn(ft.Text("Acciones")),
-        ], column_spacing=18, heading_row_color=ft.Colors.with_opacity(0.08, ft.Colors.PRIMARY))
+        ], column_spacing=18, heading_row_color=ft.Colors.with_opacity(0.04, ft.Colors.ON_SURFACE))
         self.paginacion = BarraPaginacion(self._cargar_pagina)
         self.progreso = ft.ProgressBar(visible=False)
 
@@ -50,7 +51,7 @@ class PagosScreen(PantallaBase):
         self.content = ft.Column([
             TituloSeccion("Pagos registrados", ft.Icons.PAYMENTS),
             ft.Row([self.filtro_estado]), ft.Row([self.desde, self.hasta]), self.error_fechas,
-            self.progreso, ft.Row([self.tabla], scroll=ft.ScrollMode.AUTO), self.paginacion,
+            self.progreso, Tarjeta(ft.Row([self.tabla], scroll=ft.ScrollMode.AUTO), padding=ft.Padding.symmetric(vertical=6)), self.paginacion,
         ], scroll=ft.ScrollMode.AUTO, spacing=12, expand=True)
         self.update()
         await self._cargar_pagina(1)

@@ -8,7 +8,7 @@ import config
 from models import EventoRegla
 from services import alertas_service
 from ui import theme
-from ui.components import EstadoChip, TarjetaIndicador, TituloSeccion, formato_fecha
+from ui.components import EstadoChip, Tarjeta, TarjetaIndicador, TituloSeccion, formato_fecha
 from ui.screens.base import PantallaBase
 
 
@@ -52,6 +52,7 @@ class AlertasScreen(PantallaBase):
                 ),
             ], spacing=6),
             padding=14, border_radius=14, bgcolor=ft.Colors.with_opacity(0.06, ft.Colors.PRIMARY),
+            border=ft.Border.all(1, ft.Colors.with_opacity(0.2, ft.Colors.PRIMARY)),
         )
 
         self.content = ft.Column(
@@ -62,14 +63,14 @@ class AlertasScreen(PantallaBase):
                 ft.ResponsiveRow([
                     TarjetaIndicador("Vencidas", str(conteo["vencida"]), ft.Icons.EVENT_BUSY, theme.ERROR),
                     TarjetaIndicador("Por vencer", str(conteo["por_vencer"]), ft.Icons.NOTIFICATIONS_ACTIVE,
-                                     ft.Colors.ORANGE_700),
+                                     theme.ALERTA),
                     TarjetaIndicador("Pago pendiente", str(conteo["pago_pendiente"]), ft.Icons.PAYMENTS, theme.ALERTA),
                 ], spacing=10, run_spacing=10),
                 TituloSeccion("Alertas activas", ft.Icons.WARNING_AMBER),
-                ft.Column([self._item(a, resaltar=True) for a in activas] or [
-                    ft.Text("No hay alertas activas. ¡Todo al día!", color=theme.EXITO)], spacing=0),
+                Tarjeta(ft.Column([self._item(a, resaltar=True) for a in activas] or [
+                    ft.Text("No hay alertas activas. ¡Todo al día!", color=theme.EXITO)], spacing=4), padding=8),
                 TituloSeccion("Historial de eventos", ft.Icons.HISTORY, [self.filtro]),
-                self.lista_historial,
+                Tarjeta(self.lista_historial, padding=8),
             ],
             scroll=ft.ScrollMode.AUTO, spacing=12, expand=True,
         )

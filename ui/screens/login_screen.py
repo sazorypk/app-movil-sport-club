@@ -10,6 +10,7 @@ import config
 import validators
 from services.api_client import ApiError, SinConexionError, ValidacionError
 from ui import theme
+from ui.components import Tarjeta
 
 if TYPE_CHECKING:
     from main import SportClubApp
@@ -35,29 +36,38 @@ class LoginScreen(ft.Container):
         )
         self.aviso = ft.Text(mensaje or "", color=theme.ALERTA, visible=bool(mensaje), text_align=ft.TextAlign.CENTER)
         self.progreso = ft.ProgressRing(width=22, height=22, visible=False)
-        self.boton = ft.FilledButton("Ingresar", icon=ft.Icons.LOGIN, on_click=self._ingresar, expand=True)
+        self.boton = ft.FilledButton(
+            "Entrar", icon=ft.Icons.LOGIN, on_click=self._ingresar, expand=True,
+            style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=10), padding=16),
+        )
+        # Mismo diseño que el inicio de sesión de la web: insignia negra con el logo blanco,
+        # título, subtítulo y una tarjeta con el formulario.
         self.content = ft.Column(
             [
-                # Logo oficial de Sport Club (assets/logo.png). Va sobre fondo blanco para
-                # que el texto negro del logo se vea también con el tema oscuro.
                 ft.Container(
-                    content=ft.Image(src="logo.png", height=120, fit=ft.BoxFit.CONTAIN,
+                    content=ft.Image(src=theme.LOGO_BLANCO, height=72, fit=ft.BoxFit.CONTAIN,
                                      semantics_label="Logo de Sport Club"),
-                    bgcolor=ft.Colors.WHITE,
-                    border_radius=12,
-                    padding=8,
+                    bgcolor=theme.NEGRO,
+                    border_radius=20,
+                    padding=12,
                 ),
-                ft.Text("Inicia sesión con tu cuenta del club", color=ft.Colors.ON_SURFACE_VARIANT),
-                ft.Container(height=10),
-                self.usuario,
-                self.password,
-                self.aviso,
-                ft.Row([self.boton, self.progreso]),
+                ft.Text("Iniciar sesión", size=26, weight=ft.FontWeight.BOLD),
+                ft.Text("Entra con tu nombre de usuario para ver tu panel.", color=ft.Colors.ON_SURFACE_VARIANT,
+                        text_align=ft.TextAlign.CENTER),
+                ft.Container(height=4),
+                Tarjeta(
+                    ft.Column(
+                        [self.usuario, self.password, self.aviso, ft.Row([self.boton, self.progreso])],
+                        spacing=14,
+                        tight=True,
+                    ),
+                    padding=20,
+                ),
             ],
             horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-            width=380,
+            width=400,
             tight=True,
-            spacing=12,
+            spacing=10,
             scroll=ft.ScrollMode.AUTO,
         )
 

@@ -12,6 +12,7 @@ from services.dashboard_service import etiqueta_mes, ingresos_por_mes, membresia
 from ui import theme
 from ui.components import (
     EstadoChip,
+    Tarjeta,
     Leyenda,
     TarjetaGrafico,
     TarjetaIndicador,
@@ -26,15 +27,15 @@ INDICADORES = {
     "total_members": ("Socios", ft.Icons.GROUPS, theme.INFO, "n"),
     "active_memberships": ("Membresías activas", ft.Icons.CHECK_CIRCLE, theme.EXITO, "n"),
     "pending_memberships": ("Pendientes de pago", ft.Icons.HOURGLASS_TOP, theme.ALERTA, "n"),
-    "active_plans": ("Planes activos", ft.Icons.CATEGORY, ft.Colors.INDIGO_400, "n"),
-    "active_sedes": ("Sedes activas", ft.Icons.LOCATION_CITY, ft.Colors.TEAL_400, "n"),
+    "active_plans": ("Planes activos", ft.Icons.CATEGORY, theme.INDIGO, "n"),
+    "active_sedes": ("Sedes activas", ft.Icons.LOCATION_CITY, theme.TEAL, "n"),
     "total_simulated_revenue": ("Ingresos totales", ft.Icons.ATTACH_MONEY, theme.EXITO, "$"),
     "pending_privacy_requests": ("Solicitudes de privacidad", ft.Icons.PRIVACY_TIP, theme.ERROR, "n"),
     "has_active_membership": ("Membresía activa", ft.Icons.VERIFIED, theme.EXITO, "bool"),
     "memberships_count": ("Mis membresías", ft.Icons.CARD_MEMBERSHIP, theme.INFO, "n"),
     "total_paid": ("Total pagado", ft.Icons.PAID, theme.EXITO, "$"),
-    "active_plans_available": ("Planes disponibles", ft.Icons.CATEGORY, ft.Colors.INDIGO_400, "n"),
-    "active_sedes_available": ("Sedes disponibles", ft.Icons.LOCATION_CITY, ft.Colors.TEAL_400, "n"),
+    "active_plans_available": ("Planes disponibles", ft.Icons.CATEGORY, theme.INDIGO, "n"),
+    "active_sedes_available": ("Sedes disponibles", ft.Icons.LOCATION_CITY, theme.TEAL, "n"),
 }
 
 
@@ -123,7 +124,8 @@ class DashboardScreen(PantallaBase):
             ),
             padding=12,
             border_radius=12,
-            bgcolor=ft.Colors.with_opacity(0.15, theme.ALERTA),
+            bgcolor=ft.Colors.with_opacity(0.14, theme.ALERTA),
+            border=ft.Border.all(1, ft.Colors.with_opacity(0.35, theme.ALERTA)),
         )
 
     def _grafico_barras(self, meses, por_mes) -> ft.Control:
@@ -187,10 +189,10 @@ class DashboardScreen(PantallaBase):
     def _ultimos(self, membresias) -> ft.Control:
         if not membresias:
             return ft.Text("Todavía no hay membresías registradas.")
-        return ft.Column(
+        return Tarjeta(ft.Column(
             [
                 ft.ListTile(
-                    leading=ft.Icon(ft.Icons.CARD_MEMBERSHIP),
+                    leading=ft.Icon(ft.Icons.CARD_MEMBERSHIP, color=ft.Colors.ON_SURFACE_VARIANT),
                     title=ft.Text(f"#{m.id} · {m.plan_nombre}"),
                     subtitle=ft.Text(f"{m.socio_nombre} · {m.sede_nombre} · {formato_fecha(m.created_at)}"),
                     trailing=EstadoChip(alertas_service.estado_calculado(m)),
@@ -198,4 +200,4 @@ class DashboardScreen(PantallaBase):
                 for m in membresias
             ],
             spacing=0,
-        )
+        ), padding=ft.Padding.symmetric(vertical=4))

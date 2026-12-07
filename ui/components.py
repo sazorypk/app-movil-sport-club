@@ -57,32 +57,60 @@ def mostrar_mensaje(page: ft.Page, mensaje: str, tipo: str = "info") -> None:
     )
 
 
+class Tarjeta(ft.Container):
+    """Tarjeta blanca con borde suave y esquinas redondeadas, como las de la web (herencia)."""
+
+    def __init__(self, content: ft.Control, padding=16, **kwargs):
+        super().__init__(
+            content=content,
+            padding=padding,
+            border_radius=14,
+            bgcolor=ft.Colors.SURFACE,
+            border=ft.Border.all(1, ft.Colors.OUTLINE_VARIANT),
+            shadow=ft.BoxShadow(blur_radius=8, spread_radius=0, offset=ft.Offset(0, 2),
+                                color=ft.Colors.with_opacity(0.05, ft.Colors.BLACK)),
+            **kwargs,
+        )
+
+
 class EstadoChip(ft.Container):
-    """Etiqueta de color según el estado de una membresía, pago o alerta (herencia)."""
+    """Etiqueta de color según el estado de una membresía, pago o alerta (herencia).
+
+    Mismo diseño que los chips de la web: punto de color, texto en negrita y fondo suave.
+    """
 
     def __init__(self, clave: str):
-        texto, color, icono = theme.estado(clave)
+        texto, color, _ = theme.estado(clave)
         super().__init__(
             content=ft.Row(
-                [ft.Icon(icono, size=14, color=color), ft.Text(texto, size=12, color=color, weight=ft.FontWeight.W_600)],
-                spacing=4,
+                [
+                    ft.Container(width=7, height=7, border_radius=4, bgcolor=color),
+                    ft.Text(texto, size=12, color=color, weight=ft.FontWeight.W_700),
+                ],
+                spacing=5,
                 tight=True,
+                vertical_alignment=ft.CrossAxisAlignment.CENTER,
             ),
-            padding=ft.Padding.symmetric(horizontal=8, vertical=4),
-            border_radius=12,
-            bgcolor=ft.Colors.with_opacity(0.12, color),
+            padding=ft.Padding.symmetric(horizontal=10, vertical=4),
+            border_radius=999,
+            bgcolor=ft.Colors.with_opacity(0.13, color),
+            border=ft.Border.all(1, ft.Colors.with_opacity(0.35, color)),
         )
 
 
 class TarjetaIndicador(ft.Container):
-    """Tarjeta de un indicador clave del dashboard (herencia + composición)."""
+    """Tarjeta de un indicador clave del dashboard, igual a la de la web (herencia + composición)."""
 
     def __init__(self, titulo: str, valor: str, icono: ft.IconData, color: str = theme.INFO, detalle: str = ""):
         super().__init__(
             content=ft.Column(
                 [
                     ft.Row(
-                        [ft.Icon(icono, color=color), ft.Text(titulo, size=12, expand=True)],
+                        [
+                            ft.Container(width=9, height=9, border_radius=5, bgcolor=color),
+                            ft.Text(titulo, size=12, expand=True, color=ft.Colors.ON_SURFACE_VARIANT),
+                            ft.Icon(icono, size=16, color=color),
+                        ],
                         spacing=6,
                     ),
                     ft.Text(valor, size=22, weight=ft.FontWeight.BOLD),
@@ -91,21 +119,24 @@ class TarjetaIndicador(ft.Container):
                 spacing=4,
             ),
             padding=14,
-            border_radius=14,
-            bgcolor=ft.Colors.with_opacity(0.08, color),
-            border=ft.Border.all(1, ft.Colors.with_opacity(0.25, color)),
+            border_radius=12,
+            bgcolor=ft.Colors.with_opacity(0.09, color),
+            border=ft.Border.all(1, ft.Colors.with_opacity(0.3, color)),
             col={"xs": 6, "md": 4, "lg": 3},
         )
 
 
 class TituloSeccion(ft.Row):
-    def __init__(self, texto: str, icono: ft.IconData, acciones: Optional[list[ft.Control]] = None):
+    """Título de sección con la barra roja de la web."""
+
+    def __init__(self, texto: str, icono: Optional[ft.IconData] = None, acciones: Optional[list[ft.Control]] = None):
         super().__init__(
             controls=[
-                ft.Icon(icono, color=ft.Colors.PRIMARY),
+                ft.Container(width=4, height=20, border_radius=2, bgcolor=theme.ROJO_MARCA),
                 ft.Text(texto, size=18, weight=ft.FontWeight.BOLD, expand=True),
                 *(acciones or []),
             ],
+            spacing=10,
             vertical_alignment=ft.CrossAxisAlignment.CENTER,
         )
 
@@ -284,22 +315,20 @@ class Leyenda(ft.Row):
         )
 
 
-class TarjetaGrafico(ft.Container):
-    """Contenedor con título para un gráfico."""
+class TarjetaGrafico(Tarjeta):
+    """Tarjeta con título para un gráfico."""
 
     def __init__(self, titulo: str, icono: ft.IconData, grafico: ft.Control, leyenda: Optional[ft.Control] = None,
                  alto: int = 240, col=None):
         super().__init__(
-            content=ft.Column(
+            ft.Column(
                 [
-                    ft.Row([ft.Icon(icono, size=18, color=ft.Colors.PRIMARY), ft.Text(titulo, weight=ft.FontWeight.W_600)]),
+                    ft.Text(titulo, weight=ft.FontWeight.W_600),
                     ft.Container(grafico, height=alto, padding=ft.Padding.only(top=10, right=10)),
                     *([leyenda] if leyenda else []),
                 ],
                 spacing=6,
             ),
             padding=14,
-            border_radius=14,
-            border=ft.Border.all(1, ft.Colors.OUTLINE_VARIANT),
             col=col or {"xs": 12, "md": 6},
         )
