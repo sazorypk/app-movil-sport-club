@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Flet
+build/
+storage/
+.flet/
+
+# Entorno y credenciales (nunca subir tokens)
+.env
+.env.*
+*.token
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
