@@ -21,6 +21,7 @@ from ui.components import (
     Leyenda,
     TarjetaGrafico,
     TituloSeccion,
+    ancho_completo,
     cerrar_dialogo,
     formato_moneda,
     mostrar_mensaje,
@@ -49,7 +50,8 @@ class FormularioPlan(ft.AlertDialog):
             modal=True,
             title=ft.Text("Editar plan" if plan else "Nuevo plan"),
             content=ft.Column(
-                [self.nombre, self.descripcion, self.precio, self.limite, self.todas, self.activo, self.guardando],
+                [ancho_completo(self.nombre), ancho_completo(self.descripcion), ancho_completo(self.precio),
+                 ancho_completo(self.limite), self.todas, self.activo, self.guardando],
                 tight=True, spacing=10, width=420, scroll=ft.ScrollMode.AUTO,
             ),
             actions=[

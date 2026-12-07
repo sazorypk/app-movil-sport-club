@@ -57,6 +57,16 @@ def mostrar_mensaje(page: ft.Page, mensaje: str, tipo: str = "info") -> None:
     )
 
 
+def ancho_completo(control: ft.Control) -> ft.Row:
+    """Hace que un campo ocupe todo el ancho de su contenedor.
+
+    Un TextField tiene un ancho propio de ~300 px y en pantallas anchas queda más angosto
+    que los botones; dentro de una fila con expand=True se estira al ancho disponible.
+    """
+    control.expand = True
+    return ft.Row([control])
+
+
 class Tarjeta(ft.Container):
     """Tarjeta blanca con borde suave y esquinas redondeadas, como las de la web (herencia)."""
 
