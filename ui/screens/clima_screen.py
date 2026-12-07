@@ -28,8 +28,7 @@ class ClimaScreen(PantallaBase):
         self.content = ft.Column(
             [
                 TituloSeccion("Clima actual en las sedes", ft.Icons.WB_SUNNY),
-                ft.Text("Datos de Open-Meteo, consultados a través de la API de Sport Club "
-                        "(/sedes/{id}/clima) para saber si se puede entrenar al aire libre.",
+                ft.Text("Consulta el clima actual de la sede para decidir si puedes entrenar al aire libre.",
                         size=13, color=ft.Colors.ON_SURFACE_VARIANT),
                 ft.Row([self.sede, ft.IconButton(ft.Icons.REFRESH, tooltip="Consultar", on_click=self._consultar)]),
                 self.detalle,
@@ -85,6 +84,6 @@ class ClimaScreen(PantallaBase):
                 TarjetaIndicador("Precipitación", f"{clima.precipitacion} mm", ft.Icons.GRAIN, ft.Colors.BLUE_400),
                 TarjetaIndicador("Viento", f"{clima.viento} km/h", ft.Icons.AIR, ft.Colors.TEAL_400),
             ], spacing=10, run_spacing=10),
-            ft.Text(f"{clima.sede_nombre} · {clima.ciudad} · Fuente: {clima.source} · {clima.hora or ''}",
+            ft.Text(f"{clima.sede_nombre} · {clima.ciudad}" + (f" · Actualizado: {clima.hora}" if clima.hora else ""),
                     size=12, color=ft.Colors.ON_SURFACE_VARIANT),
         ], spacing=10)
