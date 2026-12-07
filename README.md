@@ -76,7 +76,7 @@ Flujo: **pantalla → servicio de la entidad → `ApiClient` → API Laravel**. 
 Requisitos: Python 3.10 o superior.
 
 ```bash
-git clone <url-de-este-repositorio>
+git clone https://github.com/sazorypk/app-movil-sport-club.git
 cd app-movil-sport-club
 python -m venv .venv
 # Windows
