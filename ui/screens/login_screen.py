@@ -38,8 +38,15 @@ class LoginScreen(ft.Container):
         self.boton = ft.FilledButton("Ingresar", icon=ft.Icons.LOGIN, on_click=self._ingresar, expand=True)
         self.content = ft.Column(
             [
-                ft.Icon(ft.Icons.SPORTS_SOCCER, size=72, color=ft.Colors.PRIMARY),
-                ft.Text(config.APP_NAME, size=28, weight=ft.FontWeight.BOLD),
+                # Logo oficial de Sport Club (assets/logo.png). Va sobre fondo blanco para
+                # que el texto negro del logo se vea también con el tema oscuro.
+                ft.Container(
+                    content=ft.Image(src="logo.png", width=220, fit=ft.BoxFit.CONTAIN,
+                                     semantics_label="Logo de Sport Club"),
+                    bgcolor=ft.Colors.WHITE,
+                    border_radius=16,
+                    padding=12,
+                ),
                 ft.Text("Inicia sesión con tu cuenta del club", color=ft.Colors.ON_SURFACE_VARIANT),
                 ft.Container(height=10),
                 self.email,
