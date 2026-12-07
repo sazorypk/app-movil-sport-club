@@ -41,11 +41,11 @@ class LoginScreen(ft.Container):
                 # Logo oficial de Sport Club (assets/logo.png). Va sobre fondo blanco para
                 # que el texto negro del logo se vea también con el tema oscuro.
                 ft.Container(
-                    content=ft.Image(src="logo.png", width=220, fit=ft.BoxFit.CONTAIN,
+                    content=ft.Image(src="logo.png", height=120, fit=ft.BoxFit.CONTAIN,
                                      semantics_label="Logo de Sport Club"),
                     bgcolor=ft.Colors.WHITE,
-                    border_radius=16,
-                    padding=12,
+                    border_radius=12,
+                    padding=8,
                 ),
                 ft.Text("Inicia sesión con tu cuenta del club", color=ft.Colors.ON_SURFACE_VARIANT),
                 ft.Container(height=10),
