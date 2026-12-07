@@ -49,6 +49,7 @@ class FormularioMembresia(ft.AlertDialog):
             leading_icon=ft.Icons.LOCATION_ON,
             options=[ft.DropdownOption(key=str(s.id), text=s.name) for s in sedes],
             value=str(membresia.sede.id) if editando and membresia.sede else None,
+            on_select=self._sede_cambiada,
             expand=True,
         )
         self.estado = ft.Dropdown(
@@ -111,6 +112,10 @@ class FormularioMembresia(ft.AlertDialog):
     def _plan_cambiado(self, e):
         self.plan.error_text = None
         self._actualizar_disciplinas()
+        self.update()
+
+    def _sede_cambiada(self, e):
+        self.sede.error_text = None
         self.update()
 
     def _disciplinas(self) -> list[str]:
