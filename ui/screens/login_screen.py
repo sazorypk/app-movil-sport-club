@@ -74,10 +74,16 @@ class LoginScreen(ft.Container):
             usuario = await self.app.auth.login(self.email.value, self.password.value)
         except ValidacionError as exc:
             errores = exc.errores_por_campo()
-            self.email.error = errores.get("email")
-            self.password.error = errores.get("password")
-            if not errores:
-                self._mostrar_aviso(exc.mensaje)
+            if "email" in errores and "password" not in errores:
+                # Credenciales incorrectas: la API lo reporta en "email", pero el error puede
+                # estar en el usuario o en la contraseña. Se muestra el mensaje completo.
+                self.password.value = ""
+                self._mostrar_aviso(errores["email"])
+            else:
+                self.email.error = errores.get("email")
+                self.password.error = errores.get("password")
+                if not errores:
+                    self._mostrar_aviso(exc.mensaje)
         except SinConexionError as exc:
             self._mostrar_aviso(exc.mensaje)
         except ApiError as exc:
