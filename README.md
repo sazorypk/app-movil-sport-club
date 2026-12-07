@@ -105,7 +105,23 @@ flet run --web      # en el navegador
 flet run --android  # en el celular con la app Flet (misma red Wi-Fi)
 ```
 
-También funciona con `python main.py`. Para generar el APK: `flet build apk`.
+También funciona con `python main.py`. Para generar el APK:
+
+```bash
+flet build apk --product "Sport Club"
+```
+
+### Logo e íconos
+
+El logo es el mismo de la aplicación web (`public/assets/img/logo.png`) y está en `assets/`:
+
+| Archivo | Uso |
+| --- | --- |
+| `assets/logo.png` | Logo de la pantalla de inicio de sesión |
+| `assets/icon.png` | Ícono de la APK (Flet lo toma al ejecutar `flet build apk`) |
+| `assets/favicon.png` y `assets/icons/` | Favicon e íconos de la versión web (`flet run --web`) |
+| `assets/icon.ico` | Ícono de la ventana en Windows |
+| `assets/manifest.json` | Nombre e íconos de la app instalable desde el navegador |
 
 Usa una cuenta creada en la web de Sport Club. No hay usuarios ni contraseñas en el repositorio.
 

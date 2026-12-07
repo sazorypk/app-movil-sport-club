@@ -9,6 +9,7 @@ Arquitectura MVC adaptada a Flet:
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Optional
 
 import flet as ft
@@ -74,6 +75,9 @@ class SportClubApp:
         page = self.page
         page.title = config.APP_NAME
         page.padding = 0
+        if not page.web and page.platform == ft.PagePlatform.WINDOWS:
+            # Ícono de la ventana en escritorio (en web se usa assets/favicon.png).
+            page.window.icon = str(Path(__file__).parent / "assets" / "icon.ico")
         modo = await self.storage.get(config.STORAGE_THEME_KEY)
         theme.aplicar_temas(page, str(modo or "light"))
         page.add(ft.SafeArea(self.contenido, expand=True))
@@ -211,4 +215,4 @@ async def main(page: ft.Page):
 
 
 if __name__ == "__main__":
-    ft.run(main)
+    ft.run(main, assets_dir="assets")
