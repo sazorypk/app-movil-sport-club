@@ -124,6 +124,29 @@ def test_sin_conexion():
         run(cliente(handler).get("/me"))
 
 
+def test_validar_usuario():
+    assert validators.validar_usuario("") is not None
+    assert validators.validar_usuario("ab") is not None
+    assert validators.validar_usuario("socio movil") is not None
+    assert validators.validar_usuario("socio.movil_1-a") is None
+    assert validators.validar_usuario("socio@club.co") is None
+    assert validators.validar_usuario("socio@") is not None
+
+
+def test_login_envia_username_o_email():
+    enviados = []
+
+    def handler(request):
+        enviados.append(json.loads(request.content))
+        return httpx.Response(200, json={"token": "1|t", "user": {"id": 1, "name": "Ana", "role": "member"}})
+
+    auth = AuthService(cliente(handler), MemoriaStorage())
+    run(auth.login("  socio.movil ", "secreto"))
+    run(auth.login("ana@club.co", "secreto"))
+    assert enviados[0]["username"] == "socio.movil" and "email" not in enviados[0]
+    assert enviados[1]["email"] == "ana@club.co" and "username" not in enviados[1]
+
+
 def test_login_guarda_token_y_logout_lo_borra():
     def handler(request):
         if request.url.path.endswith("/login"):

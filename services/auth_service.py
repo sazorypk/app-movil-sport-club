@@ -18,10 +18,13 @@ class AuthService:
         self.storage = storage  # ft.SharedPreferences o un objeto equivalente
         self.usuario: Optional[User] = None
 
-    async def login(self, email: str, password: str) -> User:
+    async def login(self, usuario: str, password: str) -> User:
+        """Inicia sesión con el nombre de usuario, igual que en la web (o con el correo)."""
+        usuario = usuario.strip()
+        campo = "email" if "@" in usuario else "username"
         data = await self.client.post(
             "/login",
-            {"email": email.strip(), "password": password, "device_name": config.DEVICE_NAME},
+            {campo: usuario, "password": password, "device_name": config.DEVICE_NAME},
             notificar_401=False,
         )
         self.client.token = data["token"]

@@ -12,6 +12,7 @@ from typing import Optional
 _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 # Letras (con tildes y ñ), números, espacios y signos básicos de puntuación.
 _TEXTO_PERMITIDO_RE = re.compile(r"^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9\s.,;:()¿?¡!\-+/%$#&'\"]*$")
+_USUARIO_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 _ENTERO_RE = re.compile(r"^\d+$")
 _DECIMAL_RE = re.compile(r"^\d+([.,]\d{1,2})?$")
 
@@ -28,6 +29,21 @@ def validar_email(valor: Optional[str]) -> Optional[str]:
         return error
     if not _EMAIL_RE.match(valor.strip()):
         return "Escribe un correo válido, por ejemplo nombre@correo.com."
+    return None
+
+
+def validar_usuario(valor: Optional[str]) -> Optional[str]:
+    """Nombre de usuario como en la web. Si trae "@", se valida como correo."""
+    error = requerido(valor, "nombre de usuario")
+    if error:
+        return error
+    texto = valor.strip()
+    if "@" in texto:
+        return validar_email(texto)
+    if len(texto) < 3 or len(texto) > 255:
+        return "El nombre de usuario debe tener entre 3 y 255 caracteres."
+    if not _USUARIO_RE.match(texto):
+        return "El nombre de usuario solo puede tener letras, números, punto, guion y guion bajo."
     return None
 
 

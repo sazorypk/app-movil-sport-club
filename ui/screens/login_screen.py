@@ -19,12 +19,12 @@ class LoginScreen(ft.Container):
     def __init__(self, app: "SportClubApp", mensaje: str | None = None):
         super().__init__(expand=True, padding=24, alignment=ft.Alignment.CENTER)
         self.app = app
-        self.email = ft.TextField(
-            label="Correo electrónico",
-            prefix_icon=ft.Icons.EMAIL,
-            keyboard_type=ft.KeyboardType.EMAIL,
+        # Igual que en la web, se ingresa con el nombre de usuario.
+        self.usuario = ft.TextField(
+            label="Nombre de usuario",
+            prefix_icon=ft.Icons.PERSON,
             autofocus=True,
-            max_length=255,
+            error_max_lines=2,
         )
         self.password = ft.TextField(
             label="Contraseña",
@@ -49,7 +49,7 @@ class LoginScreen(ft.Container):
                 ),
                 ft.Text("Inicia sesión con tu cuenta del club", color=ft.Colors.ON_SURFACE_VARIANT),
                 ft.Container(height=10),
-                self.email,
+                self.usuario,
                 self.password,
                 self.aviso,
                 ft.Row([self.boton, self.progreso]),
@@ -67,10 +67,10 @@ class LoginScreen(ft.Container):
         self.aviso.visible = True
 
     async def _ingresar(self, e):
-        self.email.error = validators.validar_email(self.email.value)
+        self.usuario.error = validators.validar_usuario(self.usuario.value)
         self.password.error = validators.requerido(self.password.value, "contraseña")
         self.aviso.visible = False
-        if self.email.error or self.password.error:
+        if self.usuario.error or self.password.error:
             self.update()
             return
 
@@ -78,19 +78,17 @@ class LoginScreen(ft.Container):
         self.progreso.visible = True
         self.update()
         try:
-            usuario = await self.app.auth.login(self.email.value, self.password.value)
+            usuario = await self.app.auth.login(self.usuario.value, self.password.value)
         except ValidacionError as exc:
             errores = exc.errores_por_campo()
-            if "email" in errores and "password" not in errores:
-                # Credenciales incorrectas: la API lo reporta en "email", pero el error puede
-                # estar en el usuario o en la contraseña. Se muestra el mensaje completo.
+            # La API reporta las credenciales incorrectas en "username" (o "email").
+            # Se marca el campo y se muestra el mensaje completo arriba del botón.
+            error_usuario = errores.get("username") or errores.get("email")
+            self.usuario.error = error_usuario
+            self.password.error = errores.get("password")
+            if error_usuario and "password" not in errores:
                 self.password.value = ""
-                self._mostrar_aviso(errores["email"])
-            else:
-                self.email.error = errores.get("email")
-                self.password.error = errores.get("password")
-                if not errores:
-                    self._mostrar_aviso(exc.mensaje)
+            self._mostrar_aviso(error_usuario or errores.get("password") or exc.mensaje)
         except SinConexionError as exc:
             self._mostrar_aviso(exc.mensaje)
         except ApiError as exc:

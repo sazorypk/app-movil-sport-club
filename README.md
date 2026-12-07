@@ -9,7 +9,7 @@ Aplicación móvil en [Flet](https://flet.dev) para el proyecto **Sport Club**, 
 
 | Módulo | Qué hace | Endpoints |
 | --- | --- | --- |
-| Inicio de sesión | Login con correo y contraseña, token guardado en el dispositivo, cierre de sesión que revoca el token, menú según el rol | `POST /login`, `GET /me`, `POST /logout` |
+| Inicio de sesión | Login con nombre de usuario (como en la web) o correo y contraseña, token guardado en el dispositivo, cierre de sesión que revoca el token, menú según el rol | `POST /login`, `GET /me`, `POST /logout` |
 | Membresías (entidad principal) | Crear, editar, registrar pago y cancelar o eliminar, con formulario validado. Totales acumulados (vigentes, pendientes, valor vigente) | `/memberships`, `POST /payments` |
 | Planes (clasificación) | El administrador crea, edita y elimina planes. PieChart y BarChart de membresías por plan. Búsqueda y filtro por estado | `/plans` |
 | Historial | DataTable con paginación, columnas ordenables y filtros por fecha (DatePicker), plan, sede, estado y descripción. Editar o eliminar | `GET /memberships?status=&plan_id=&sede_id=&from=&to=&search=` |
