@@ -59,13 +59,13 @@ class FormularioPlan(ft.AlertDialog):
         )
 
     def _validar(self, e):
-        self.nombre.error_text = validators.validar_texto(self.nombre.value, "nombre", 3, 255)
-        self.descripcion.error_text = validators.validar_texto(
+        self.nombre.error = validators.validar_texto(self.nombre.value, "nombre", 3, 255)
+        self.descripcion.error = validators.validar_texto(
             self.descripcion.value, "descripción", 5, 2000, obligatorio=False)
-        self.precio.error_text = validators.validar_decimal(self.precio.value, "precio")
-        self.limite.error_text = validators.validar_entero(
+        self.precio.error = validators.validar_decimal(self.precio.value, "precio")
+        self.limite.error = validators.validar_entero(
             self.limite.value, "cantidad de disciplinas", 1, len(config.DISCIPLINAS))
-        if any([self.nombre.error_text, self.descripcion.error_text, self.precio.error_text, self.limite.error_text]):
+        if any([self.nombre.error, self.descripcion.error, self.precio.error, self.limite.error]):
             self.update()
             return
         accion = "guardar los cambios del" if self.plan else "crear el"
@@ -93,10 +93,10 @@ class FormularioPlan(ft.AlertDialog):
                 await self.app.planes.crear(datos)
         except ValidacionError as exc:
             errores = exc.errores_por_campo()
-            self.nombre.error_text = errores.get("name")
-            self.descripcion.error_text = errores.get("description")
-            self.precio.error_text = errores.get("price")
-            self.limite.error_text = errores.get("discipline_limit")
+            self.nombre.error = errores.get("name")
+            self.descripcion.error = errores.get("description")
+            self.precio.error = errores.get("price")
+            self.limite.error = errores.get("discipline_limit")
             if not errores:
                 mostrar_mensaje(self.app.page, exc.mensaje, "error")
             self.guardando.visible = False
@@ -204,7 +204,7 @@ class PlanesScreen(PantallaBase):
     async def _filtrar(self, e=None):
         """Búsqueda y filtro usando los parámetros de la API (search, is_active)."""
         error = validators.validar_busqueda(self.busqueda.value)
-        self.busqueda.error_text = error
+        self.busqueda.error = error
         if error:
             self.update()
             return

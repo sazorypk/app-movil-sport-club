@@ -93,7 +93,7 @@ class MembresiasScreen(PantallaBase):
 
     async def _filtrar(self, e=None):
         error = validators.validar_busqueda(self.busqueda.value)
-        self.busqueda.error_text = error
+        self.busqueda.error = error
         if error:
             self.update()
             return

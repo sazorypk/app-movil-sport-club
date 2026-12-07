@@ -109,18 +109,18 @@ class HistorialScreen(PantallaBase):
         await self._cargar_pagina(1)
 
     async def _filtrar(self, e=None):
-        self.busqueda.error_text = validators.validar_busqueda(self.busqueda.value)
+        self.busqueda.error = validators.validar_busqueda(self.busqueda.value)
         error_fechas = validators.validar_rango_fechas(self.desde.valor, self.hasta.valor)
         self.error_fechas.value = error_fechas or ""
         self.error_fechas.visible = bool(error_fechas)
-        if self.busqueda.error_text or error_fechas:
+        if self.busqueda.error or error_fechas:
             self.update()
             return
         await self._cargar_pagina(1)
 
     async def _limpiar(self, e):
         self.busqueda.value = ""
-        self.busqueda.error_text = None
+        self.busqueda.error = None
         self.filtro_estado.value = ""
         self.filtro_plan.value = ""
         self.filtro_sede.value = ""

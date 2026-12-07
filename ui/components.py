@@ -223,7 +223,7 @@ class CampoFecha(ft.Row):
         valor = self.selector.value
         self.valor = valor.date() if isinstance(valor, datetime) else valor
         self.campo.value = formato_fecha(self.valor)
-        self.campo.error_text = None
+        self.campo.error = None
         self.update()
         if self._on_change:
             await _llamar(self._on_change)

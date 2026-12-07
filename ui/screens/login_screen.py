@@ -60,10 +60,10 @@ class LoginScreen(ft.Container):
         self.aviso.visible = True
 
     async def _ingresar(self, e):
-        self.email.error_text = validators.validar_email(self.email.value)
-        self.password.error_text = validators.requerido(self.password.value, "contraseña")
+        self.email.error = validators.validar_email(self.email.value)
+        self.password.error = validators.requerido(self.password.value, "contraseña")
         self.aviso.visible = False
-        if self.email.error_text or self.password.error_text:
+        if self.email.error or self.password.error:
             self.update()
             return
 
@@ -74,8 +74,8 @@ class LoginScreen(ft.Container):
             usuario = await self.app.auth.login(self.email.value, self.password.value)
         except ValidacionError as exc:
             errores = exc.errores_por_campo()
-            self.email.error_text = errores.get("email")
-            self.password.error_text = errores.get("password")
+            self.email.error = errores.get("email")
+            self.password.error = errores.get("password")
             if not errores:
                 self._mostrar_aviso(exc.mensaje)
         except SinConexionError as exc:
